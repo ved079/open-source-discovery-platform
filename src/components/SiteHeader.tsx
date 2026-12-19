@@ -1,5 +1,12 @@
 import Link from "next/link";
+import { MobileMenu } from "@/components/MobileMenu";
 import { siteName } from "@/lib/site";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Projects" },
+  { href: "/submit-project", label: "Submit Project" },
+] as const;
 
 const focusClassName =
   "rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
@@ -8,21 +15,20 @@ const linkClassName = `${focusClassName} hover:underline`;
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-black/10 px-6 py-4">
-      <div className="mx-auto flex max-w-5xl items-center justify-between">
-        <Link className={`${focusClassName} font-bold text-lg`} href="/">
+    <header className="relative border-b border-black/10 px-6 py-4">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
+        <Link className={`${focusClassName} min-w-0 text-lg font-bold`} href="/">
           {siteName}
         </Link>
-        <nav aria-label="Main" className="flex gap-6">
-          <Link className={linkClassName} href="/">
-            Home
-          </Link>
-          <Link className={linkClassName} href="/projects">
-            Projects
-          </Link>
-          <Link className={linkClassName} href="/submit-project">
-            Submit Project
-          </Link>
+        <nav aria-label="Main">
+          <div className="hidden gap-6 md:flex">
+            {links.map(({ href, label }) => (
+              <Link key={href} className={linkClassName} href={href}>
+                {label}
+              </Link>
+            ))}
+          </div>
+          <MobileMenu links={links} focusClassName={focusClassName} />
         </nav>
       </div>
     </header>
